@@ -1,23 +1,21 @@
-# Web-Based Digital Store — Online Presentation
+# Web-Based Digital Store — Presentation
 
-A responsive 10-slide HTML presentation for the Simple IT Project.
+A responsive 10-slide presentation website for the Simple IT Project.
 
 ## Features
-- Next / Previous navigation
-- Keyboard navigation: `←` / `→`, `Page Up` / `Page Down`, or `Space`
-- Speaker notes toggle: click **Catatan** or press `N`
-- Slide overview: click **Overview** or press `O`
-- Fullscreen mode
-- Mobile swipe navigation
-- No build step and no external dependencies
+- Responsive layout for phones and laptops
+- Dark minimalist academic-gaming visual style
+- Game app icons for Mobile Legends, Free Fire, PUBG Mobile, Roblox, and Clash of Clans
+- Smooth fade/slide transitions
+- Previous/Next buttons, keyboard arrows, and swipe navigation
+- Speaker notes panel and slide overview
+- Fullscreen presentation mode
 
 ## Publish with GitHub Pages
-1. Create a new **public** repository on GitHub (for example, `digital-store-presentation`).
-2. Upload `index.html`, `README.md`, and `.nojekyll` to the repository's root folder.
+1. Upload the contents of this folder to the root of your public GitHub repository.
+2. Make sure `index.html` is in the repository root.
 3. Open **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose branch **main** and folder **/(root)**, then click **Save**.
-6. Wait for GitHub Pages to finish publishing. The URL will look like:
-   `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select branch `main` and folder `/(root)`, then save.
 
-The speaker notes are part of the webpage and can be opened with the **Catatan** button. They are not displayed as part of the projected slide unless the notes panel is opened.
+The game app icons are loaded from Google Play image URLs, so an internet connection is required to display those icons. Text-based fallback badges are shown if an image cannot load.
