@@ -34,6 +34,41 @@ button{font:inherit;color:inherit}
 @keyframes slideIn{from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:none}}
 @keyframes slideInNext{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes slideInPrev{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+/* Calm, coordinated motion for slide content */
+@keyframes revealUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes revealSide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes growLine{from{opacity:0;transform:scaleX(.35)}to{opacity:1;transform:scaleX(1)}}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes dashFlow{to{stroke-dashoffset:-22}}
+@keyframes arrowPulse{0%,100%{opacity:.55;transform:translateX(0)}50%{opacity:1;transform:translateX(3px)}}
+@keyframes slideOutNext{to{opacity:0;transform:translateX(-24px) scale(.992)}}
+@keyframes slideOutPrev{to{opacity:0;transform:translateX(24px) scale(.992)}}
+.slide.leaving{display:flex;flex-direction:column;pointer-events:none;animation-duration:.19s;animation-timing-function:cubic-bezier(.4,0,.8,.5);animation-fill-mode:both}
+.slide.leaving.to-next{animation-name:slideOutNext}
+.slide.leaving.to-prev{animation-name:slideOutPrev}
+.slide.active .eyebrow{animation:revealUp .48s cubic-bezier(.2,.7,.2,1) .04s both}
+.slide.active h1,.slide.active h2{animation:revealUp .56s cubic-bezier(.2,.7,.2,1) .09s both}
+.slide.active .lead{animation:revealUp .5s cubic-bezier(.2,.7,.2,1) .15s both}
+.slide.active .accent-line{animation:growLine .48s ease-out .2s both;transform-origin:left center}
+.slide.active .cover-art,.slide.active .problem-visual,.slide.active .catalog-window,.slide.active .trade-process,.slide.active .thankyou-panel{animation:revealSide .62s cubic-bezier(.2,.7,.2,1) .2s both}
+.slide.active .cover-art{animation:revealSide .62s cubic-bezier(.2,.7,.2,1) .2s both,floatSoft 5.5s ease-in-out 1s infinite}
+.slide.active .art-service,.slide.active .problem-point,.slide.active .card,.slide.active .flow-step,.slide.active .side-feature,.slide.active .game-card,.slide.active .info-strip,.slide.active .trade-step,.slide.active .support-card,.slide.active .benefit-row{animation:revealUp .5s cubic-bezier(.2,.7,.2,1) both}
+.slide.active .art-service:nth-child(1),.slide.active .problem-point:nth-child(1),.slide.active .card-grid>:nth-child(1),.slide.active .flow-steps>:nth-child(1),.slide.active .game-grid>:nth-child(1),.slide.active .trade-games>:nth-child(1),.slide.active .support-grid>:nth-child(1),.slide.active .benefit-list>:nth-child(1){animation-delay:.12s}
+.slide.active .art-service:nth-child(2),.slide.active .problem-point:nth-child(2),.slide.active .card-grid>:nth-child(2),.slide.active .flow-steps>:nth-child(2),.slide.active .game-grid>:nth-child(2),.slide.active .trade-games>:nth-child(2),.slide.active .support-grid>:nth-child(2),.slide.active .benefit-list>:nth-child(2){animation-delay:.2s}
+.slide.active .art-service:nth-child(3),.slide.active .problem-point:nth-child(3),.slide.active .card-grid>:nth-child(3),.slide.active .flow-steps>:nth-child(3),.slide.active .game-grid>:nth-child(3),.slide.active .trade-games>:nth-child(3),.slide.active .support-grid>:nth-child(3),.slide.active .benefit-list>:nth-child(3){animation-delay:.28s}
+.slide.active .art-service:nth-child(4),.slide.active .card-grid>:nth-child(4),.slide.active .flow-steps>:nth-child(4),.slide.active .game-grid>:nth-child(4),.slide.active .trade-games>:nth-child(4),.slide.active .benefit-list>:nth-child(4){animation-delay:.36s}
+.slide.active .game-grid>:nth-child(5),.slide.active .trade-games>:nth-child(5){animation-delay:.44s}
+.slide.active .topup-bottom>:nth-child(1){animation-delay:.16s}
+.slide.active .topup-bottom>:nth-child(2){animation-delay:.24s}
+.slide.active .catalog-side>:nth-child(1){animation-delay:.16s}
+.slide.active .catalog-side>:nth-child(2){animation-delay:.24s}
+.slide.active .trade-process>:nth-child(2){animation-delay:.16s}
+.slide.active .trade-process>:nth-child(3){animation-delay:.23s}
+.slide.active .trade-process>:nth-child(4){animation-delay:.3s}
+.slide.active .trade-process>:nth-child(5){animation-delay:.37s}
+.slide.active .game-image-wrap,.slide.active .support-visual{animation:floatSoft 5s ease-in-out .9s infinite}
+.slide.active .problem-visual svg path:first-of-type{stroke-dasharray:5 6;animation:dashFlow 2.8s linear .45s infinite}
+.slide.active .flow-step:not(:last-child):after{animation:arrowPulse 1.8s ease-in-out .5s infinite}
 .slide:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 100% 0%,#b9253f18,transparent 34%),radial-gradient(circle at 0% 100%,#ffffff08,transparent 38%)}
 .slide:after{content:"";position:absolute;right:-13%;top:-46%;width:47%;height:100%;border:1px solid #ffffff09;border-radius:50%;transform:rotate(-22deg);z-index:-1;pointer-events:none}
 .eyebrow{font-size:clamp(9px,.85vw,11px);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red-bright);margin:0 0 12px}
@@ -375,14 +410,21 @@ h1,h2,h3,p{overflow-wrap:anywhere}
 <script>
 (()=>{
  const slides=[...document.querySelectorAll('.slide')],current=document.getElementById('current'),fill=document.getElementById('progressFill'),prev=document.getElementById('prev'),next=document.getElementById('next'),notesBtn=document.getElementById('notesBtn'),notesPanel=document.getElementById('notesPanel'),notesText=document.getElementById('notesText'),notesNo=document.getElementById('notesSlideNo'),overview=document.getElementById('overview'),thumbs=document.getElementById('thumbs'),stage=document.getElementById('stage');
- let index=0,touchX=0,touchY=0;
+ let index=0,touchX=0,touchY=0,transitioning=false;
  function render(direction='next'){
-   slides.forEach((s,i)=>{s.classList.remove('from-next','from-prev');s.classList.toggle('active',i===index);if(i===index)s.classList.add(direction==='prev'?'from-prev':'from-next')});
-   current.textContent=String(index+1).padStart(2,'0');fill.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1;
+   slides.forEach((s,i)=>{s.classList.remove('from-next','from-prev','leaving','to-next','to-prev');s.classList.toggle('active',i===index);if(i===index)s.classList.add(direction==='prev'?'from-prev':'from-next')});
+   current.textContent=String(index+1).padStart(2,'0');fill.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0||transitioning;next.disabled=index===slides.length-1||transitioning;
    notesText.textContent=slides[index].dataset.note||'';notesNo.textContent=String(index+1).padStart(2,'0');document.title=slides[index].dataset.title+' | Web-Based Digital Store';
    stage.scrollTo({top:0,behavior:'smooth'});
  }
- function go(n){if(n<0||n>=slides.length||n===index)return;const dir=n>index?'next':'prev';index=n;overview.classList.remove('open');document.getElementById('overviewBtn').classList.remove('active');render(dir)}
+ function go(n){
+   if(n<0||n>=slides.length||n===index||transitioning)return;
+   const dir=n>index?'next':'prev',outgoing=slides[index];
+   transitioning=true;prev.disabled=true;next.disabled=true;
+   outgoing.classList.remove('active');outgoing.classList.add('leaving',dir==='next'?'to-next':'to-prev');
+   overview.classList.remove('open');document.getElementById('overviewBtn').classList.remove('active');
+   window.setTimeout(()=>{outgoing.classList.remove('leaving','to-next','to-prev');index=n;render(dir);transitioning=false;prev.disabled=index===0;next.disabled=index===slides.length-1},190);
+ }
  prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
  notesBtn.addEventListener('click',()=>{notesPanel.classList.toggle('open');notesBtn.classList.toggle('active',notesPanel.classList.contains('open'))});
  document.getElementById('closeNotes').addEventListener('click',()=>{notesPanel.classList.remove('open');notesBtn.classList.remove('active')});
